@@ -1,0 +1,77 @@
+/* ===== Neon Rush – styles ===== */
+:root{
+  --bg:#07070d; --panel:rgba(10,10,22,.88);
+  --cyan:#00f0ff; --pink:#ff2bd6; --gold:#ffd23f; --red:#ff3860; --text:#e8ecff;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{height:100%;background:radial-gradient(circle at 50% 30%,#14122b,var(--bg) 70%);color:var(--text);
+  font-family:'Orbitron','Segoe UI',system-ui,sans-serif;overflow:hidden;touch-action:none}
+body{display:flex;align-items:center;justify-content:center}
+.hidden{display:none!important}
+
+/* Game container keeps a 4:7 portrait ratio and scales to any screen */
+#wrap{position:relative;height:min(100dvh,calc(100vw * 7 / 4));aspect-ratio:4/7;container-type:size;
+  border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px #1d1d38,0 0 40px rgba(0,240,255,.25),0 0 90px rgba(255,43,214,.15)}
+#game{width:100%;height:100%;display:block}
+
+/* HUD */
+#hud{position:absolute;inset:0 0 auto 0;padding:2cqw 2.5cqw;pointer-events:none;
+  background:linear-gradient(#000c,transparent)}
+#hud .row{display:flex;align-items:center;gap:2.5cqw;margin-bottom:1.2cqw}
+.stat{display:flex;flex-direction:column;flex:1;min-width:0}
+.stat small{font-size:2.3cqw;color:#8d93c8;letter-spacing:.08em}
+.stat b{font-size:4.2cqw;color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+.stat b.gold,.gold{color:var(--gold);text-shadow:0 0 8px var(--gold)}
+.stat.right{flex:0 0 auto;align-items:flex-end;margin-left:auto}
+.stat.right b{font-size:6cqw;color:var(--pink);text-shadow:0 0 10px var(--pink)}
+.lives{font-size:5cqw;color:var(--red);text-shadow:0 0 8px var(--red);letter-spacing:.2em}
+#hud button{pointer-events:auto;width:8cqw;height:8cqw;border-radius:50%;border:2px solid var(--cyan);
+  background:#0a1020;color:var(--cyan);font:700 3.4cqw 'Orbitron',sans-serif;cursor:pointer;flex:none}
+#hud button:active{background:var(--cyan);color:#000}
+#prog{height:1.2cqw;background:#1b1b33;border-radius:2px;overflow:hidden}
+#progBar{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 8px var(--pink)}
+
+#banner{position:absolute;top:38%;left:0;right:0;text-align:center;font-size:9cqw;font-weight:900;
+  color:var(--gold);text-shadow:0 0 20px var(--gold);animation:pop .5s ease-out;pointer-events:none}
+@keyframes pop{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* Screens */
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3cqw;padding:6cqw;text-align:center;background:var(--panel);backdrop-filter:blur(4px);animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(2cqw)}to{opacity:1;transform:none}}
+h1{font-size:17cqw;line-height:.95;font-weight:900;color:#fff;
+  text-shadow:0 0 12px var(--cyan),0 0 34px var(--cyan),4px 4px 0 var(--pink)}
+h2{font-size:9cqw;font-weight:900;color:var(--cyan);text-shadow:0 0 18px var(--cyan)}
+h2.red{color:var(--red);text-shadow:0 0 18px var(--red)}
+.tag{font-size:3.4cqw;color:#a9afe0}
+.best,.sum{font-size:4cqw;line-height:1.9;color:#a9afe0}
+.best b,.sum b{color:var(--gold);text-shadow:0 0 8px var(--gold)}
+.help{font-size:2.6cqw;color:#6b719e}
+
+.btn{width:68%;padding:3.2cqw;font:700 4.4cqw 'Orbitron',sans-serif;color:#05050a;cursor:pointer;
+  background:linear-gradient(90deg,var(--cyan),#6df);border:0;border-radius:3cqw;
+  box-shadow:0 0 22px rgba(0,240,255,.6);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 34px rgba(0,240,255,.9)}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:transparent;color:var(--pink);border:2px solid var(--pink);box-shadow:0 0 14px rgba(255,43,214,.4)}
+.btn:focus-visible,#hud button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Level select */
+#lvlGrid{display:grid;grid-template-columns:1fr;gap:2.4cqw;width:84%}
+.lvl{display:flex;align-items:center;gap:3cqw;padding:2.4cqw 3.5cqw;border-radius:3cqw;cursor:pointer;
+  background:#0d0d20;border:2px solid var(--cyan);color:var(--text);font:700 3.6cqw 'Orbitron',sans-serif;text-align:left}
+.lvl:hover:not(:disabled){box-shadow:0 0 18px var(--cyan)}
+.lvl i{font-style:normal;font-size:6cqw;color:var(--cyan);width:7cqw}
+.lvl span{flex:1}.lvl small{display:block;font-weight:500;color:#8d93c8;font-size:2.4cqw}
+.lvl:disabled{border-color:#2a2a48;color:#4b4f78;cursor:not-allowed}
+.lvl:disabled i{color:#4b4f78}
+
+/* Touch controls */
+#touch{display:none;position:absolute;left:0;right:0;bottom:3cqw;padding:0 4cqw;justify-content:space-between;pointer-events:none}
+body.touch #touch{display:flex}
+.pad{display:flex;gap:3cqw;pointer-events:auto}
+.pad button{width:17cqw;height:17cqw;border-radius:50%;font-size:6cqw;color:var(--cyan);
+  background:rgba(8,12,30,.65);border:2px solid var(--cyan);box-shadow:0 0 12px rgba(0,240,255,.4)}
+.pad button.on{background:var(--cyan);color:#000}
+
+@media (prefers-reduced-motion:reduce){.screen,#banner{animation:none}}

@@ -1,0 +1,87 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Neon Rush – 2D Racing Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="400" height="700"></canvas>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div class="row">
+      <div class="stat"><small>Level</small><b id="hLevel">1</b></div>
+      <div class="stat"><small>Score</small><b id="hScore">0</b></div>
+      <div class="stat"><small>Best</small><b id="hBest">0</b></div>
+      <div class="stat"><small>Coins</small><b id="hCoins" class="gold">0</b></div>
+      <button id="btnPause" aria-label="Pause">II</button>
+      <button id="btnMute" aria-label="Mute">&#128266;</button>
+    </div>
+    <div class="row">
+      <div id="hLives" class="lives"></div>
+      <div class="stat right"><b id="hSpeed">0</b><small>km/h</small></div>
+    </div>
+    <div id="prog"><i id="progBar"></i></div>
+  </div>
+
+  <div id="banner" class="hidden"></div>
+
+  <!-- Touch controls (shown on touch devices) -->
+  <div id="touch">
+    <div class="pad"><button data-k="left">&#9664;</button><button data-k="right">&#9654;</button></div>
+    <div class="pad"><button data-k="up">&#9650;</button><button data-k="down">&#9660;</button></div>
+  </div>
+
+  <!-- Screens -->
+  <section id="menu" class="screen">
+    <h1>NEON<br>RUSH</h1>
+    <p class="tag">Five levels. One highway. Don't crash.</p>
+    <button class="btn" id="btnPlay">Play Game</button>
+    <button class="btn alt" id="btnMenuMute">Sound: On</button>
+    <p class="best">Best score <b id="mBest">0</b></p>
+    <p class="help">Arrows or WASD to drive &middot; P to pause &middot; M to mute</p>
+  </section>
+
+  <section id="levels" class="screen hidden">
+    <h2>Select Level</h2>
+    <div id="lvlGrid"></div>
+    <button class="btn alt" data-go="menu">Back</button>
+  </section>
+
+  <section id="pause" class="screen hidden">
+    <h2>Paused</h2>
+    <button class="btn" id="btnResume">Resume</button>
+    <button class="btn alt" id="btnRetry">Restart Level</button>
+    <button class="btn alt" data-go="menu">Main Menu</button>
+  </section>
+
+  <section id="over" class="screen hidden">
+    <h2 class="red">Game Over</h2>
+    <p class="sum">Score <b id="oScore">0</b><br>Best <b id="oBest">0</b></p>
+    <button class="btn" id="btnRestart">Restart</button>
+    <button class="btn alt" data-go="menu">Main Menu</button>
+  </section>
+
+  <section id="done" class="screen hidden">
+    <h2>Level Completed</h2>
+    <p class="sum">Score <b id="dScore">0</b><br>Coins <b id="dCoins">0</b><br>Life bonus <b id="dBonus">0</b></p>
+    <button class="btn" id="btnNext">Next Level</button>
+    <button class="btn alt" data-go="menu">Main Menu</button>
+  </section>
+
+  <section id="win" class="screen hidden">
+    <h2 class="gold">Victory!</h2>
+    <p class="tag">You conquered all five levels.</p>
+    <p class="sum">Final score <b id="wScore">0</b><br>Best <b id="wBest">0</b></p>
+    <button class="btn" id="btnAgain">Play Again</button>
+    <button class="btn alt" data-go="menu">Main Menu</button>
+  </section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
